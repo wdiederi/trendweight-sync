@@ -1,6 +1,6 @@
 import { Code, Function, Runtime } from 'aws-cdk-lib/aws-lambda';
 import { Queue } from 'aws-cdk-lib/aws-sqs';
-import { Duration } from 'aws-cdk-lib/core';
+import { TimeZone } from 'aws-cdk-lib/core';
 import { Schedule, ScheduleExpression } from 'aws-cdk-lib/aws-scheduler'
 import { LambdaInvoke } from 'aws-cdk-lib/aws-scheduler-targets';
 import { Construct } from 'constructs';
@@ -19,7 +19,11 @@ export class DataSync extends Construct {
     const deadLetterQueue = new Queue(this, 'DLQ');
 
     new Schedule(this, 'Schedule', {
-      schedule: ScheduleExpression.rate(Duration.days(1)),
+      schedule: ScheduleExpression.cron({
+        minute: '0',
+        hour: '10',
+        timeZone: TimeZone.AMERICA_NEW_YORK,
+      }),
       target: new LambdaInvoke(syncFunction, {
         deadLetterQueue,
         retryAttempts: 3,
