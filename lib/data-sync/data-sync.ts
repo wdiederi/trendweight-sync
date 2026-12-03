@@ -14,9 +14,8 @@ export class DataSync extends Construct {
       runtime: Runtime.NODEJS_24_X, 
       handler: "index.handler",
       code: Code.fromAsset(path.join(__dirname, 'lambda-handler')),
+      deadLetterQueue: new Queue(this, "FunctionDLQ")
     });
-
-    const deadLetterQueue = new Queue(this, 'DLQ');
 
     new Schedule(this, 'Schedule', {
       schedule: ScheduleExpression.cron({
@@ -25,7 +24,7 @@ export class DataSync extends Construct {
         timeZone: TimeZone.AMERICA_NEW_YORK,
       }),
       target: new LambdaInvoke(syncFunction, {
-        deadLetterQueue,
+        deadLetterQueue: new Queue(this, 'ScheduleLambdaInvokeDLQ'),
         retryAttempts: 3,
       }),
       description: 'Invokes once per day to update with newest weight reading, if available.'
