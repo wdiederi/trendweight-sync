@@ -1,16 +1,10 @@
-import * as cdk from 'aws-cdk-lib/core';
+import { Stack, StackProps } from 'aws-cdk-lib/core';
 import { Construct } from 'constructs';
-// import * as sqs from 'aws-cdk-lib/aws-sqs';
+import { DataSync } from './data-sync/data-sync';
 
-export class TrendweightSyncStack extends cdk.Stack {
-  constructor(scope: Construct, id: string, props?: cdk.StackProps) {
+export class TrendweightSyncStack extends Stack {
+  constructor(scope: Construct, id: string, props?: StackProps) {
     super(scope, id, props);
-
-    // The code that defines your stack goes here
-
-    // example resource
-    // const queue = new sqs.Queue(this, 'TrendweightSyncQueue', {
-    //   visibilityTimeout: cdk.Duration.seconds(300)
-    // });
+    new DataSync(this, 'DataSync');
   }
 }
