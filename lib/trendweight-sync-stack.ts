@@ -5,6 +5,9 @@ import { DataSync } from './data-sync/data-sync';
 export class TrendweightSyncStack extends Stack {
   constructor(scope: Construct, id: string, props?: StackProps) {
     super(scope, id, props);
-    new DataSync(this, 'DataSync');
+    new DataSync(this, 'DataSync', {
+      region: props?.env?.region!,
+      account: props?.env?.account!,
+    });
   }
 }

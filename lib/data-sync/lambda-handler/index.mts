@@ -1,4 +1,9 @@
-export const handler = async (event) => {
+type ScheduledEvent = {
+  name: string
+}
+
+export const handler = async (event: ScheduledEvent) => {
+
   // Log the incoming event to Amazon CloudWatch
   console.log("Event received:", JSON.stringify(event, null, 2));
 
@@ -16,3 +21,4 @@ export const handler = async (event) => {
     }),
   };
 };
+
